@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Food Menu</h2>
+
+<div class="grid">
+    {% for item in menu %}
+    <div class="card">
+        <h2>{{ item.name }}</h2>
+        <p>₹{{ item.price }}</p>
+
+        <form action="/add/{{ loop.index0 }}" method="post">
+            <button>Add to Cart</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

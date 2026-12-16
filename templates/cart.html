@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Shopping Cart</h2>
+
+{% for item in items %}
+<div class="card">
+    <h3>{{ item.name }} - ₹{{ item.price }}</h3>
+
+    <form action="/remove/{{ loop.index0 }}" method="post">
+        <button>Remove</button>
+    </form>
+</div>
+{% else %}
+<p>Your cart is empty.</p>
+{% endfor %}
+
+<h2>Total: ₹{{ total }}</h2>
+
+{% if items %}
+<form action="/order" method="post">
+    <button>Demo Payment & Place Order</button>
+</form>
+{% endif %}
+
+{% endblock %}

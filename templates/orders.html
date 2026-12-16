@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>My Orders</h2>
+
+{% for order in orders %}
+<div class="card">
+    <h3>Order #{{ order.id }}</h3>
+    <p>Food: {{ order.food }}</p>
+    <p>Total: ₹{{ order.total }}</p>
+    <p>Payment: {{ order.payment }}</p>
+    <p>Status: {{ order.status }}</p>
+
+    <a class="button" href="/order/{{ order.id }}">
+        Track Order
+    </a>
+</div>
+{% else %}
+<p>No orders placed yet.</p>
+{% endfor %}
+
+{% endblock %}

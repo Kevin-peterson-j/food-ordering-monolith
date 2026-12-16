@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+    <h1>Delicious Food Delivered to You</h1>
+    <p>Choose your favourite restaurant and order now!</p>
+    <a class="button" href="/menu">Explore Menu</a>
+</section>
+
+<h2>Available Restaurants</h2>
+
+<div class="grid">
+    {% for r in restaurants %}
+    <div class="card">
+        <h2>{{ r.name }}</h2>
+        <p>{{ r.location }}</p>
+        <a class="button" href="/menu">View Menu</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
